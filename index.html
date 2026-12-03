@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Regex Mapping Tool</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./js.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h2>Regex Mapping Tool</h2>
+    <nav class="tabs" role="tablist" aria-label="Tool mode">
+      <button id="builderTab" type="button" class="tab" role="tab" aria-selected="true" aria-controls="builderPanel">Regex Builder</button>
+      <button id="analyzerTab" type="button" class="tab" role="tab" aria-selected="false" aria-controls="analyzerPanel" tabindex="-1">Regex Analyzer</button>
+    </nav>
+
+    <section id="builderPanel" class="panel" role="tabpanel" aria-labelledby="builderTab">
+      <div class="grid">
+        <section class="field">
+          <label for="originalInput">Original message(External Result Code)</label>
+          <textarea id="originalInput" placeholder="Enter the original provider message" spellcheck="false" maxlength="16000"></textarea>
+          <label for="matchType" class="spaced">Match type</label>
+          <select id="matchType">
+            <option value="contains">Contains (default)</option>
+            <option value="exact">Exact match</option>
+            <option value="starts">Starts with</option>
+            <option value="ends">Ends with</option>
+          </select>
+          <p class="info">Case and spaces are preserved. Input is treated as literal text</p>
+        </section>
+        <section class="field">
+          <label for="regexOutput">Generated regex</label>
+          <textarea id="regexOutput" readonly placeholder="Generated mapping regex will appear here" spellcheck="false"></textarea>
+          <p id="builderInfo" class="info" aria-live="polite">Backend anchors ^(...)$ are not included</p>
+          <div class="actions">
+            <button type="button" id="copyBuilder" disabled>Copy Regex</button>
+            <button type="button" id="openAnalyzer" class="primary" disabled>Open in Analyzer</button>
+          </div>
+          <div id="builderStatus" class="result" role="status"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="analyzerPanel" class="panel" role="tabpanel" aria-labelledby="analyzerTab" hidden>
+      <div class="grid">
+        <section class="field">
+          <label for="regexInput">Mapping regex</label>
+          <textarea id="regexInput" placeholder="Enter or edit a mapping regex" spellcheck="false" maxlength="2000"></textarea>
+          <div class="actions">
+            <button type="button" id="copyAnalyzer" disabled>Copy Regex</button>
+          </div>
+          <label for="testInput" class="spaced">Test message (optional)</label>
+          <textarea id="testInput" class="test-input" placeholder="Enter a message to check for a full match" spellcheck="false" maxlength="32000"></textarea>
+          <div id="testStatus" class="result" role="status"></div>
+          <p class="info">preview: full match, case-sensitive, '.' excludes line feed. Priority between mappings is not checked</p>
+        </section>
+        <section class="field analysis-field">
+          <label for="highlightOutput">Regex interpretation</label>
+          <pre id="highlightOutput" class="highlight" tabindex="0" aria-label="Highlighted regex"></pre>
+          <div class="legend" aria-hidden="true">
+            <span class="literal">Literal</span><span class="escaped">Escaped</span><span class="wildcard">Wildcard / quantifier</span><span class="structure">Group / class / OR</span><span class="anchor">Anchor / assertion</span>
+          </div>
+          <div id="diagnostic" class="result" role="status" hidden></div>
+          <div id="warnings" class="warnings" hidden></div>
+          <label class="spaced">Expression breakdown</label>
+          <div class="breakdown" tabindex="0" aria-label="Expression breakdown">
+            <table>
+              <thead><tr><th>Token</th><th>Meaning</th></tr></thead>
+              <tbody id="tokenRows"></tbody>
+            </table>
+            <p id="emptyBreakdown" class="info empty">No expression to analyze</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
