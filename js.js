@@ -24,8 +24,6 @@ const jsClassLiteral = ch => {
 };
 const showChar = ch => isControl(ch.codePointAt(0)) ? JSON.stringify(ch) : ch;
 
-// --- Regex Builder ---------------------------------------------------------
-// Oracle has no \n, \t or \uXXXX escapes: control characters stay literal.
 function buildRegex(text, type = "contains") {
   if (!text.length) return { regex: "", count: 0, warnings: [] };
   let count = 0;
@@ -47,7 +45,7 @@ function buildRegex(text, type = "contains") {
   return { regex, count, warnings };
 }
 
-// --- Oracle regex analyzer -------------------------------------------------
+
 const ORACLE_ESCAPES = {
   d: ["Digit 0-9", "[0-9]", true],
   D: ["Any character except a digit", "[^0-9]", true],
@@ -280,8 +278,7 @@ function previewMatch(pattern, value) {
   return new RegExp(BACKEND.previewWrap(analysis.preview), BACKEND.previewFlags).test(value);
 }
 
-// --- Safe browser preview --------------------------------------------------
-// The worker can be terminated if matching takes too long.
+
 function regexWorker() {
   self.onmessage = ({ data }) => {
     let re;
